@@ -1,0 +1,533 @@
+html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumo no regulado de dietas hiperproteicas</title>
+
+    <!-- FUENTE -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background: linear-gradient(to bottom, #dff6ff, #ffffff, #f8f4e8);
+            color:#16324f;
+            overflow-x:hidden;
+        }
+
+        /* ICONOS DECORATIVOS */
+
+        .decoracion{
+            position:fixed;
+            font-size:40px;
+            opacity:0.08;
+            z-index:-1;
+            animation: flotar 6s infinite ease-in-out;
+        }
+
+        .d1{ top:10%; left:5%; }
+        .d2{ top:30%; right:8%; }
+        .d3{ bottom:15%; left:10%; }
+        .d4{ bottom:20%; right:12%; }
+        .d5{ top:60%; left:45%; }
+
+        @keyframes flotar{
+            0%{ transform:translateY(0px); }
+            50%{ transform:translateY(-15px); }
+            100%{ transform:translateY(0px); }
+        }
+
+        /* LOGIN */
+
+        #pantallaAcceso{
+            position:fixed;
+            width:100%;
+            height:100vh;
+            background:linear-gradient(135deg,#87CEEB,#98FB98,#F4E1C1);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            z-index:9999;
+        }
+
+        .login-box{
+            background:rgba(255,255,255,0.95);
+            backdrop-filter:blur(10px);
+            padding:45px;
+            width:90%;
+            max-width:430px;
+            border-radius:25px;
+            box-shadow:0px 10px 35px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        .login-box h1{
+            color:#145da0;
+            margin-bottom:10px;
+            font-size:2rem;
+        }
+
+        .login-box p{
+            margin-bottom:20px;
+            color:#555;
+        }
+
+        .login-box input{
+            width:100%;
+            padding:15px;
+            border-radius:12px;
+            border:2px solid #87CEEB;
+            outline:none;
+            margin-bottom:20px;
+            font-size:16px;
+        }
+
+        .login-box button{
+            background:#145da0;
+            color:white;
+            border:none;
+            padding:14px 25px;
+            border-radius:12px;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .login-box button:hover{
+            transform:scale(1.05);
+            background:#0b3c70;
+        }
+
+        .error{
+            color:red;
+            margin-top:15px;
+        }
+
+        #contenido{
+            display:none;
+        }
+
+        /* HEADER */
+
+        header{
+            min-height:100vh;
+            background:
+            linear-gradient(rgba(10,30,60,0.7), rgba(10,30,60,0.7)),
+            url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1400&auto=format&fit=crop');
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:white;
+            padding:40px;
+        }
+
+        .hero{
+            max-width:900px;
+        }
+
+        .hero h1{
+            font-size:4rem;
+            margin-bottom:20px;
+            text-shadow:2px 2px 10px rgba(0,0,0,0.4);
+        }
+
+        .hero p{
+            font-size:1.3rem;
+            margin-bottom:25px;
+        }
+
+        .integrantes{
+            background:rgba(255,255,255,0.15);
+            padding:25px;
+            border-radius:20px;
+            backdrop-filter:blur(8px);
+            margin-top:30px;
+        }
+
+        .integrantes h3{
+            margin-bottom:15px;
+            color:#98FB98;
+        }
+
+        /* NAV */
+
+        nav{
+            background:#0b2545;
+            padding:18px;
+            position:sticky;
+            top:0;
+            z-index:1000;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        nav ul{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:25px;
+            list-style:none;
+        }
+
+        nav a{
+            text-decoration:none;
+            color:white;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#98FB98;
+        }
+
+        /* CONTENIDO */
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:auto;
+            padding:60px 0;
+        }
+
+        section{
+            background:white;
+            margin-bottom:40px;
+            padding:35px;
+            border-radius:25px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.08);
+            border-left:10px solid #87CEEB;
+            transition:0.4s;
+        }
+
+        section:hover{
+            transform:translateY(-5px);
+        }
+
+        section h2{
+            color:#145da0;
+            margin-bottom:20px;
+            font-size:2rem;
+        }
+
+        section p{
+            margin-bottom:18px;
+            line-height:1.9;
+            text-align:justify;
+        }
+
+        section ul{
+            margin-left:25px;
+            margin-top:15px;
+        }
+
+        section li{
+            margin-bottom:12px;
+        }
+
+        .imagen{
+            width:100%;
+            border-radius:20px;
+            margin:25px 0;
+            height:400px;
+            object-fit:cover;
+            box-shadow:0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .tag{
+            display:inline-block;
+            background:#98FB98;
+            color:#16324f;
+            padding:8px 15px;
+            border-radius:30px;
+            margin-bottom:15px;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        footer{
+            background:#0b2545;
+            color:white;
+            text-align:center;
+            padding:30px;
+            margin-top:50px;
+        }
+
+        footer p{
+            margin-bottom:10px;
+        }
+
+        @media(max-width:768px){
+
+            .hero h1{
+                font-size:2.5rem;
+            }
+
+            nav ul{
+                gap:12px;
+            }
+
+            section{
+                padding:25px;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ICONOS -->
+
+    <div class="decoracion d1">🧬</div>
+    <div class="decoracion d2">💊</div>
+    <div class="decoracion d3">🩺</div>
+    <div class="decoracion d4">🧪</div>
+    <div class="decoracion d5">⚕️</div>
+
+    <!-- LOGIN -->
+
+    <div id="pantallaAcceso">
+
+        <div class="login-box">
+
+            <h1>🔐 Acceso</h1>
+
+            <p>Ingrese el código para visualizar la página web</p>
+
+            <input type="password" id="codigo" placeholder="Código de ingreso">
+
+            <button onclick="verificarCodigo()">Ingresar</button>
+
+            <p class="error" id="mensajeError"></p>
+
+        </div>
+
+    </div>
+
+    <!-- CONTENIDO -->
+
+    <div id="contenido">
+
+        <header>
+
+            <div class="hero">
+
+                <h1>Consumo no regulado de dietas hiperproteicas</h1>
+
+                <p>
+                    Análisis fisiopatológico y farmacológico de los efectos del exceso proteico sobre el funcionamiento del organismo.
+                </p>
+
+                <div class="integrantes">
+
+                    <h3>👩‍⚕️ Integrantes</h3>
+
+                    <p>Beltran Villarreal Gabriela</p>
+                    <p>Bolívar Pianeta Valerie Danessa</p>
+                    <p>Bustillo Pineda Carlos Andrés</p>
+                    <p>Campo Benavides María José</p>
+                    <p>Tangarife Rodríguez Germán Andrés</p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#intro">Introducción</a></li>
+                <li><a href="#metabolismo">Metabolismo</a></li>
+                <li><a href="#renal">Riñón</a></li>
+                <li><a href="#hepatico">Hígado</a></li>
+                <li><a href="#cardio">Cardiovascular</a></li>
+                <li><a href="#farmaco">Farmacología</a></li>
+                <li><a href="#biblio">Bibliografía</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+
+            <section id="intro">
+
+                <span class="tag">Nutrición y fisiopatología</span>
+
+                <h2>🧬 Introducción</h2>
+
+                <img class="imagen" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1400&auto=format&fit=crop">
+
+                <p>
+                    Las dietas hiperproteicas se caracterizan por un elevado consumo de proteínas por encima de los requerimientos fisiológicos normales. Estas dietas han ganado popularidad debido a su asociación con pérdida de peso y aumento de masa muscular.
+                </p>
+
+                <p>
+                    Sin embargo, el consumo no regulado puede generar alteraciones importantes en sistemas fisiológicos como el renal, hepático, cardiovascular y endocrino.
+                </p>
+
+            </section>
+
+            <section id="metabolismo">
+
+                <span class="tag">Metabolismo proteico</span>
+
+                <h2>🧪 Metabolismo de las proteínas</h2>
+
+                <img class="imagen" src="https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1400&auto=format&fit=crop">
+
+                <p>
+                    El exceso de proteínas incrementa el catabolismo aminoacídico y favorece la producción de amonio, el cual debe transformarse en urea a nivel hepático.
+                </p>
+
+                <ul>
+                    <li>Incremento del ciclo de la urea.</li>
+                    <li>Mayor carga nitrogenada.</li>
+                    <li>Aumento de demanda metabólica hepática.</li>
+                    <li>Alteraciones ácido-base.</li>
+                </ul>
+
+            </section>
+
+            <section id="renal">
+
+                <span class="tag">Sistema renal</span>
+
+                <h2>🩺 Alteraciones renales</h2>
+
+                <img class="imagen" src="https://images.unsplash.com/photo-1581595219315-a187dd40c322?q=80&w=1400&auto=format&fit=crop">
+
+                <p>
+                    Las dietas hiperproteicas aumentan la tasa de filtración glomerular y pueden producir hiperfiltración sostenida.
+                </p>
+
+                <ul>
+                    <li>Riesgo de daño renal progresivo.</li>
+                    <li>Incremento de creatinina y urea.</li>
+                    <li>Formación de cálculos renales.</li>
+                    <li>Deshidratación y pérdida de calcio.</li>
+                </ul>
+
+            </section>
+
+            <section id="hepatico">
+
+                <span class="tag">Sistema hepático</span>
+
+                <h2>⚕️ Alteraciones hepáticas</h2>
+
+                <img class="imagen" src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?q=80&w=1400&auto=format&fit=crop">
+
+                <p>
+                    El hígado participa activamente en la detoxificación del amonio mediante el ciclo de la urea. El exceso proteico incrementa el trabajo metabólico hepático.
+                </p>
+
+                <p>
+                    En pacientes predispuestos puede favorecer estrés oxidativo y alteraciones funcionales hepáticas.
+                </p>
+
+            </section>
+
+            <section id="cardio">
+
+                <span class="tag">Sistema cardiovascular</span>
+
+                <h2>❤️ Efectos cardiovasculares y metabólicos</h2>
+
+                <img class="imagen" src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=1400&auto=format&fit=crop">
+
+                <p>
+                    Algunas dietas hiperproteicas poseen alto contenido de grasas saturadas y colesterol, aumentando el riesgo aterogénico.
+                </p>
+
+                <ul>
+                    <li>Dislipidemias.</li>
+                    <li>Hipertensión arterial.</li>
+                    <li>Resistencia a la insulina.</li>
+                    <li>Alteraciones metabólicas.</li>
+                </ul>
+
+            </section>
+
+            <section id="farmaco">
+
+                <span class="tag">Farmacología básica</span>
+
+                <h2>💊 Impacto farmacológico</h2>
+
+                <img class="imagen" src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=1400&auto=format&fit=crop">
+
+                <p>
+                    Desde la farmacología, las dietas hiperproteicas pueden modificar procesos farmacocinéticos relacionados con absorción, distribución y eliminación de medicamentos.
+                </p>
+
+                <p>
+                    La alteración funcional renal y hepática puede modificar la vida media y toxicidad de diversos fármacos.
+                </p>
+
+            </section>
+
+            <section id="biblio">
+
+                <span class="tag">Referencias académicas</span>
+
+                <h2>📚 Bibliografía</h2>
+
+                <ul>
+                    <li>Isaza, C. y colaboradores. Fundamentos de Farmacología en Terapéutica. 7ª edición. Editorial Postergraph S.A., 2019.</li>
+
+                    <li>Lorenzo, P. y colaboradores. Velázquez: Farmacología Básica y Clínica. 19ª edición. Editorial Médica Panamericana, 2018.</li>
+
+                    <li>Golan, D.; Armstrong, E.; Armstrong, A. Principios de Farmacología: Bases fisiopatológicas del tratamiento farmacológico. 4ª edición, 2017.</li>
+
+                    <li>Brunton, L. y colaboradores. Las bases farmacológicas de la terapéutica de Goodman & Gilman. McGraw-Hill, 2017.</li>
+
+                    <li>Katzung, B. Farmacología Básica y Clínica. 13ª edición. McGraw-Hill, México, 2016.</li>
+                </ul>
+
+            </section>
+
+        </div>
+
+        <footer>
+            <p>🧬 Blog académico de Farmacología Básica</p>
+            <p>Universidad  Metropolitana | Medicina | 2026</p>
+        </footer>
+
+    </div>
+
+    <script>
+
+        function verificarCodigo(){
+
+            const codigo = document.getElementById('codigo').value;
+
+            if(codigo === 'FÁRMACOIVD2026'){
+
+                document.getElementById('pantallaAcceso').style.display = 'none';
+                document.getElementById('contenido').style.display = 'block';
+
+            }else{
+
+                document.getElementById('mensajeError').innerHTML = 'Código incorrecto';
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
